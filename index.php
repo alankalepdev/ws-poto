@@ -1,3 +1,7 @@
+<?php
+// Sección Mayoristas: deshabilitada temporalmente. Cambiar a true para reactivarla.
+const MAYORISTAS_HABILITADO = false;
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,7 +10,6 @@
     <title>Potosano</title>
     
     <link rel="stylesheet" href="https://slater.app/10324/23333.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,9 +28,12 @@
     display: none; transition: opacity 0.3s;
 }
 
-/* Ocultar el botón cuando el sidebar está abierto */
-.cart-sidebar.open + #cartFloatBtn {
-    opacity: 0; pointer-events: none;
+/* Se muestra cuando hay productos en el carrito y el sidebar está cerrado (ver syncCartBtn) */
+#cartFloatBtn.visible { display: block; }
+#cartFloatBtn .cart-count {
+    position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px;
+    background: #fff; color: #000; border-radius: 11px; font-size: 0.75rem;
+    font-weight: 700; line-height: 22px; padding: 0 4px; box-sizing: border-box;
 }
 
 /* Estilo para la X de cierre (Verde sobre fondo transparente) */
@@ -119,6 +125,10 @@
             overflow-y: auto;
         }
 
+        /* Con el catálogo abierto solo se desplaza el catálogo (tiene su propio scroll):
+           se bloquea el scroll de la página y se ocultan las FAQ que quedan debajo */
+        body.catalog-active { overflow: hidden; height: 100vh; }
+        body.catalog-active #faq-section { display: none; }
         .catalog-active #home-view { transform: translateX(-100vw); }
         .catalog-active #catalog-view { transform: translateX(-100vw); opacity: 1; }
 
@@ -150,7 +160,7 @@
     .splash-text span {
         font-size: 2rem; 
     }
-}        #changing-word { display: inline-block; font-weight: 700; transition: opacity 0.2s ease-in-out; margin: 0 12px; color: #8BC34A; }
+}        #changing-word { display: inline-block; font-weight: 700; transition: opacity 0.08s ease-in-out; margin: 0 12px; color: #8BC34A; }
         .fade-out { opacity: 0 !important; }
         .logo-wrapper { width: 280px; height: auto; display: flex; justify-content: center; align-items: center; }
         .splash-logo { width: 100%; height: auto; opacity: 0; animation: fadeInIntro 1.5s ease-out 0.8s forwards; }
@@ -660,8 +670,8 @@ body.recipe-active {
 .number { display: block; font-size: 2.5rem; font-weight: 800; color: #8BC34A; }
 .label { font-size: 0.9rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
 
-.close-btn { 
-    position: fixed; top: 20px; right: 30px; background: none; border: none; 
+#nosotros-view .close-btn {
+    position: fixed; top: 20px; right: 30px; background: none; border: none;
     color: #fff; font-size: 3rem; cursor: pointer; z-index: 10000;
 }
 
@@ -692,7 +702,7 @@ body.recipe-active {
     <span id="changing-word">Natural</span>
 </h1>
             <div class="logo-wrapper">
-                <img class="splash-logo" src="https://i.ibb.co/jPSmDq7K/logo.png" alt="Potosano Logo">
+                <img class="splash-logo" src="assets/images/optimized/remote/jPSmDq7K-logo.webp" alt="Potosano Logo">
             </div>
         </div>
     </div>
@@ -704,7 +714,9 @@ body.recipe-active {
         <ul class="sidebar-menu">
             <li><a href="#" id="menu-home-btn" class="active">Inicio</a></li>
             <li><a href="#" id="menu-catalog-btn">Catálogo</a></li>
+<?php if (MAYORISTAS_HABILITADO): ?>
             <li><a href="javascript:void(0)" id="menu-mayoristas-btn" onclick="openMayoristas()">Mayoristas</a></li>
+<?php endif; ?>
             <li><a href="#" id="menu-recipe-btn">Recetas</a></li>
             <li><a href="javascript:void(0)" onclick="openNosotros()">Nosotros</a></li>
         </ul>
@@ -718,12 +730,12 @@ body.recipe-active {
                     <div class="parallax__visuals">
                         <div class="parallax__black-line-overflow"></div>
                         <div data-parallax-layers class="parallax__layers">
-                            <img src="https://i.ibb.co/nMrxfBVG/img3c.png" loading="eager" width="800" data-parallax-layer="1" class="parallax__layer-img">
-                            <img src="https://i.ibb.co/tpQ0XQkg/img2c.png" loading="eager" width="800" data-parallax-layer="2" class="parallax__layer-img">
+                            <img src="assets/images/optimized/remote/nMrxfBVG-img3c.webp" loading="eager" width="800" data-parallax-layer="1" class="parallax__layer-img">
+                            <img src="assets/images/optimized/remote/tpQ0XQkg-img2c.webp" loading="eager" width="800" data-parallax-layer="2" class="parallax__layer-img">
                             <div data-parallax-layer="3" class="parallax__layer-title">
                                 <h2 class="parallax__title">Potosano</h2>
                             </div>
-                            <img src="https://i.ibb.co/WWSt29Gc/img0c.png" loading="eager" width="800" data-parallax-layer="4" class="parallax__layer-img">
+                            <img src="assets/images/optimized/remote/WWSt29Gc-img0c.webp" loading="eager" width="800" data-parallax-layer="4" class="parallax__layer-img">
                         </div>
                         <div class="parallax__fade"></div>
                     </div>
@@ -735,9 +747,9 @@ body.recipe-active {
                                                     <section class="news-slider-section">
   <div class="swiper mySwiper">
     <div class="swiper-wrapper">
-      <div class="swiper-slide"><img src="https://i.ibb.co/RGJGpSHf/pb1.png" alt="Promoción"></div>
-      <div class="swiper-slide"><img src="https://i.ibb.co/1YbH2x6p/pb2.png" alt="Nuevo Producto"></div>
-      <div class="swiper-slide"><img src="https://i.ibb.co/MySXTzxD/pb3.png" alt="Noticia"></div>
+      <div class="swiper-slide"><img src="assets/images/optimized/remote/RGJGpSHf-pb1.webp" alt="Promoción"></div>
+      <div class="swiper-slide"><img src="assets/images/optimized/remote/1YbH2x6p-pb2.webp" alt="Nuevo Producto"></div>
+      <div class="swiper-slide"><img src="assets/images/optimized/remote/MySXTzxD-pb3.webp" alt="Noticia"></div>
     </div>
     <div class="swiper-pagination"></div>
   </div>
@@ -849,7 +861,7 @@ body.recipe-active {
 <div id="cart-sidebar" class="cart-sidebar">
     <div class="cart-header">
         <h3>Tu Pedido</h3>
-        <button id="closeCartBtn" onclick="document.getElementById('cart-sidebar').classList.remove('open')">
+        <button id="closeCartBtn" aria-label="Cerrar carrito">
             <i class="fa-solid fa-times"></i>
         </button>
     </div>
@@ -943,7 +955,7 @@ body.recipe-active {
     </div>
     <div class="faq-item">
         <button class="faq-question">¿Tienen costo de envío? <span>+</span></button>
-        <div class="faq-answer"><p>El envío es sin costo en compras mayores a $XXX. En pedidos menores, aplicamos una tarifa mínima de entrega local.</p></div>
+        <div class="faq-answer"><p>El envío es sin costo en compras mayores a $1,200. En pedidos menores, aplicamos una tarifa mínima de entrega local.</p></div>
     </div>
     <div class="faq-item">
         <button class="faq-question">¿Cuáles son sus zonas de cobertura en SLP? <span>+</span></button>
@@ -978,8 +990,9 @@ body.recipe-active {
         <div class="faq-answer"><p>Porque ofrecemos trazabilidad, calidad de granja local y un producto que no ha pasado días en refrigeradores de supermercado. Frescura superior garantizada.</p></div>
     </div>
 </section>
+<?php if (MAYORISTAS_HABILITADO): ?>
 <div id="mayoristas-view" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.95); z-index:99999; display:none; flex-direction:column; align-items:center; justify-content:center; color:white;">
-    <button class="close-btn" onclick="document.getElementById('mayoristas-view').style.display='none'" style="position:absolute; top:20px; right:30px; background:none; border:none; color:white; font-size:3rem; cursor:pointer;">&times;</button>
+    <button class="close-btn" onclick="cerrarMayoristas()" style="position:absolute; top:20px; right:30px; background:none; border:none; color:white; font-size:3rem; cursor:pointer;">&times;</button>
     
     <div id="login-mayorista" style="text-align:center;">
         <h2>Acceso Mayorista</h2>
@@ -1022,22 +1035,9 @@ body.recipe-active {
         style="background:#25D366; border:none; padding:15px; border-radius:10px; color:white; font-weight:bold; cursor:pointer; margin-top:20px;">
     Chatear con Ventas
 </button>
-
-<script>
-function enviarMensajeWhatsApp() {
-    const telefono = "4444164749";
-    // Construimos el mensaje personalizado
-    const mensaje = `Hola, soy ${nombreMayorista} y me gustaría conocer más beneficios para mayoristas.`;
-    
-    // Codificamos el mensaje para que sea una URL válida
-    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
-    
-    // Abrimos el chat
-    window.open(url, '_blank');
-}
-</script>
     </div>
 </div>
+<?php endif; ?>
 
 
 
@@ -1049,6 +1049,7 @@ function enviarMensajeWhatsApp() {
 
     <script>
 
+<?php if (MAYORISTAS_HABILITADO): ?>
 // Variable global para guardar el nombre
 // 1. Variable global para guardar el nombre
 let nombreMayorista = "";
@@ -1067,7 +1068,7 @@ function cerrarMayoristas() {
     const vista = document.getElementById('mayoristas-view');
     if (vista) {
         vista.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = ''; // restaura el scroll de la página
     }
 }
 
@@ -1104,11 +1105,12 @@ function validarMayorista() {
 
 // 5. Función de WhatsApp (Ahora sí usará el nombre correcto)
 function enviarMensajeWhatsApp() {
-    const telefono = "4444164749";
+    const telefono = "524444164749"; // formato internacional: 52 (México) + 10 dígitos
     const mensaje = `Hola, soy ${nombreMayorista} y me gustaría conocer más beneficios para mayoristas.`;
     const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
     window.open(url, '_blank');
 }
+<?php endif; ?>
 
 // Función para abrir la vista
 function openNosotros() {
@@ -1121,11 +1123,12 @@ function closeView(id) {
 
 document.querySelectorAll('.faq-question').forEach(button => {
     button.addEventListener('click', () => {
-        // Cierra todas las demás respuestas antes de abrir la seleccionada
-        document.querySelectorAll('.faq-answer').forEach(ans => ans.style.display = 'none');
-        
         const answer = button.nextElementSibling;
-        answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+        const wasOpen = answer.style.display === 'block';
+
+        // Cierra todas las respuestas y abre la seleccionada solo si estaba cerrada
+        document.querySelectorAll('.faq-answer').forEach(ans => ans.style.display = 'none');
+        answer.style.display = wasOpen ? 'none' : 'block';
     });
 });
 
@@ -1148,7 +1151,7 @@ document.querySelectorAll('.faq-question').forEach(button => {
     const menuBtn = document.querySelector('.menu-btn'); 
     
     if (menuBtn) {
-        // Esperar a que pase la animación inicial de 5s
+        // Esperar a que pase la pantalla de bienvenida
         setTimeout(() => {
             // Aplicar la clase de animación
             menuBtn.classList.add('menu-pulse');
@@ -1156,9 +1159,9 @@ document.querySelectorAll('.faq-question').forEach(button => {
             // Remover la clase después de 8 segundos
             setTimeout(() => {
                 menuBtn.classList.remove('menu-pulse');
-            }, 3000); // 8 segundos de duración
+            }, 3000); // 3 segundos de brillo
             
-        }, 5000); // Esperar los 5s iniciales
+        }, 2500); // Esperar a que termine la bienvenida (1.3s + 1.2s de salida)
     }
 });
 const recipes = [
@@ -1238,33 +1241,33 @@ document.getElementById('closeRecipeBtn').addEventListener('click', () => {
         // Nota: Los enlaces de las imágenes PNG corresponden a fotos reales aisladas con fondo transparente
 // BASE DE DATOS AMPLIADA (12 PRODUCTOS)
 const productsData = [
-    { id: 0, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Pechuga de Pollo natural", spec: "1kg", price: "$125.00", img: "https://i.ibb.co/p8g6Lgs/1.png", desc: "Corte premium, libre de piel y grasa excesiva. La opción más magra y saludable.", nutrients: [{n:"Prot", v:"92%"}, {n:"Sod", v:"3%"}, {n:"Gras", v:"2%"}, {n:"Cal", v:"10%"}, {n:"Hier", v:"15%"}, {n:"VitB", v:"40%"}] },
-    { id: 1, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Filete de Pollo natural", spec: "500g", price: "$88.00", img: "https://i.ibb.co/SwJ83CPG/2.png", desc: "Filetes seleccionados de granja local, listos para cocinar al gusto.", nutrients: [{n:"Prot", v:"88%"}, {n:"Sod", v:"4%"}, {n:"Gras", v:"5%"}, {n:"Cal", v:"12%"}, {n:"Hier", v:"10%"}, {n:"VitB", v:"35%"}] },
-    { id: 2, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Filete de Pollo sazonado", spec: "500g", price: "$90.00", img: "https://i.ibb.co/9JQjj1c/3.png", desc: "Marinado con especias naturales de la casa. ¡Directo a la sartén!", nutrients: [{n:"Prot",v:"85%"}, {n:"Sod",v:"12%"}, {n:"Gras",v:"6%"}, {n:"Hier",v:"12%"}, {n:"Zinc",v:"15%"}, {n:"VitB",v:"30%"}] },
-    { id: 3, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Filete de Pollo empanizado", spec: "500g", price: "$98.00", img: "https://i.ibb.co/PGSy9Xwg/4.png", desc: "Crujiente por fuera, tierno por dentro. Perfecto para niños y adultos.", nutrients: [{n:"Prot",v:"70%"}, {n:"Sod",v:"15%"}, {n:"Gras",v:"18%"}, {n:"Cal",v:"25%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"20%"}] },
-    { id: 4, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo naturales", spec: "500g", price: "$88.00", img: "https://i.ibb.co/JwwGgN2z/5.png", desc: "Cortes uniformes para ensaladas, pastas o guisos rápidos.", nutrients: [{n:"Prot",v:"90%"}, {n:"Sod",v:"3%"}, {n:"Gras",v:"4%"}, {n:"Cal",v:"8%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"35%"}] },
-    { id: 5, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo sazonados", spec: "500g", price: "$88.00", img: "https://i.ibb.co/hRdCcP53/6.png", desc: "Sazonado artesanal con hierbas finas. Ideal para brochetas.", nutrients: [{n:"Prot",v:"86%"}, {n:"Sod",v:"14%"}, {n:"Gras",v:"6%"}, {n:"Hier",v:"12%"}, {n:"Zinc",v:"18%"}, {n:"VitB",v:"28%"}] },
-    { id: 6, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo spicy", spec: "500g", price: "$88.00", img: "https://i.ibb.co/RkDrNQqR/7.png", desc: "Un toque picante equilibrado para darle vida a tus comidas.", nutrients: [{n:"Prot",v:"85%"}, {n:"Sod",v:"18%"}, {n:"Gras",v:"5%"}, {n:"Caps",v:"50%"}, {n:"Cal",v:"10%"}, {n:"VitB",v:"25%"}] },
-    { id: 7, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo mostaza miel", spec: "500g", price: "$85.00", img: "https://i.ibb.co/4wmq9Vmk/9.png", desc: "Contraste dulce-salado irresistible. El favorito de las reuniones.", nutrients: [{n:"Prot",v:"80%"}, {n:"Sod",v:"10%"}, {n:"Gras",v:"8%"}, {n:"Hier",v:"8%"}, {n:"Zinc",v:"12%"}, {n:"VitB",v:"20%"}] },
-    { id: 8, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo pimienta limón", spec: "500g", price: "$85.00", img: "https://i.ibb.co/60LDyvwr/8.png", desc: "Frescura cítrica con el toque justo de pimienta negra.", nutrients: [{n:"Prot",v:"85%"}, {n:"Sod",v:"12%"}, {n:"Gras",v:"5%"}, {n:"VitB",v:"30%"}, {n:"Zinc",v:"15%"}, {n:"Hier",v:"10%"}] },
-    { id: 9, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Fajitas naturales", spec: "500g", price: "$88.00", img: "https://i.ibb.co/Ldd6dty0/10.png", desc: "Tiras de pollo perfectas para tacos, wraps o salteados.", nutrients: [{n:"Prot",v:"90%"}, {n:"Sod",v:"3%"}, {n:"Hier",v:"10%"}, {n:"Gras",v:"4%"}, {n:"VitB",v:"35%"}, {n:"Zinc",v:"12%"}] },
-    { id: 10, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Fajitas sazonadas", spec: "500g", price: "$88.00", img: "https://i.ibb.co/F4DtWR61/11.png", desc: "Sazonado estilo fajita para un sabor auténtico y delicioso.", nutrients: [{n:"Prot",v:"86%"}, {n:"Sod",v:"15%"}, {n:"VitB",v:"30%"}, {n:"Gras",v:"6%"}, {n:"Zinc",v:"15%"}, {n:"Hier",v:"12%"}] },
-    { id: 11, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Fajitas spicy", spec: "500g", price: "$88.00", img: "https://i.ibb.co/5X7W03Pb/12.png", desc: "El balance perfecto entre fuego y sabor natural.", nutrients: [{n:"Prot",v:"85%"}, {n:"Gras",v:"6%"}, {n:"Zinc",v:"15%"}, {n:"Sod",v:"18%"}, {n:"Hier",v:"12%"}, {n:"VitB",v:"25%"}] },
-    { id: 12, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Alitas naturales", spec: "500g", price: "$60.00", img: "https://i.ibb.co/S7r00Sxn/13.png", desc: "Alitas frescas, ideales para preparar con tu salsa favorita.", nutrients: [{n:"Prot",v:"75%"}, {n:"Gras",v:"20%"}, {n:"Zinc",v:"18%"}, {n:"Sod",v:"5%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"25%"}] },
-    { id: 13, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Alitas sazonadas", spec: "500g", price: "$75.00", img: "https://i.ibb.co/RqqHQYb/14.png", desc: "Pre-marinadas para ahorrarte tiempo en la cocina.", nutrients: [{n:"Prot",v:"72%"}, {n:"Gras",v:"22%"}, {n:"Zinc",v:"18%"}, {n:"Sod",v:"15%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"25%"}] },
-    { id: 14, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Medallón de Pollo p/ hamburguesa", spec: "500g", price: "$85.00", img: "https://i.ibb.co/Kpvw3NhH/15.png", desc: "Carne de pollo molida y compactada, lista para la parrilla.", nutrients: [{n:"Prot",v:"80%"}, {n:"Gras",v:"12%"}, {n:"Zinc",v:"20%"}, {n:"Sod",v:"10%"}, {n:"Hier",v:"15%"}, {n:"VitB",v:"20%"}] },
-    { id: 15, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Molida de Pollo natural", spec: "500g", price: "$85.00", img: "https://i.ibb.co/Lzm9C6BC/16.png", desc: "Versátil y saludable. Ideal para recetas fitness o dietas especiales.", nutrients: [{n:"Prot",v:"92%"}, {n:"Gras",v:"4%"}, {n:"Zinc",v:"15%"}, {n:"Sod",v:"3%"}, {n:"Hier",v:"12%"}, {n:"VitB",v:"30%"}] },
-    { id: 16, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Molida de Pollo p/ albóndigas", spec: "500g", price: "$85.00", img: "https://i.ibb.co/qLwdnVK5/17.png", desc: "Con la textura ideal para que tus albóndigas no se desarmen.", nutrients: [{n:"Prot",v:"88%"}, {n:"Gras",v:"8%"}, {n:"Zinc",v:"15%"}, {n:"Sod",v:"8%"}, {n:"Hier",v:"12%"}, {n:"VitB",v:"25%"}] },
-    { id: 17, category: "fish", icon: "fa-solid fa-fish", name: "Tilapia Premium", spec: "500g", price: "$80.00", img: "https://i.ibb.co/kVqvf8ky/18.png", desc: "Pescado blanco de sabor suave y carne firme. Muy saludable.", nutrients: [{n:"Prot",v:"85%"}, {n:"Gras",v:"2%"}, {n:"Yodo",v:"40%"}, {n:"Sod",v:"5%"}, {n:"Fósf",v:"30%"}, {n:"VitB",v:"20%"}] },
+    { id: 0, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Pechuga de Pollo natural", spec: "1kg", price: "$125.00", img: "assets/images/optimized/productos/pecha-natural.webp", desc: "Corte premium, libre de piel y grasa excesiva. La opción más magra y saludable.", nutrients: [{n:"Prot", v:"92%"}, {n:"Sod", v:"3%"}, {n:"Gras", v:"2%"}, {n:"Cal", v:"10%"}, {n:"Hier", v:"15%"}, {n:"VitB", v:"40%"}] },
+    { id: 1, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Filete de Pollo natural", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/filete-pollo-natural.webp", desc: "Filetes seleccionados de granja local, listos para cocinar al gusto.", nutrients: [{n:"Prot", v:"88%"}, {n:"Sod", v:"4%"}, {n:"Gras", v:"5%"}, {n:"Cal", v:"12%"}, {n:"Hier", v:"10%"}, {n:"VitB", v:"35%"}] },
+    { id: 2, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Filete de Pollo sazonado", spec: "500g", price: "$90.00", img: "assets/images/optimized/productos/filete-pollo-sazonado.webp", desc: "Marinado con especias naturales de la casa. ¡Directo a la sartén!", nutrients: [{n:"Prot",v:"85%"}, {n:"Sod",v:"12%"}, {n:"Gras",v:"6%"}, {n:"Hier",v:"12%"}, {n:"Zinc",v:"15%"}, {n:"VitB",v:"30%"}] },
+    { id: 3, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Filete de Pollo empanizado", spec: "500g", price: "$98.00", img: "assets/images/optimized/productos/filete-pollo-empanizado.webp", desc: "Crujiente por fuera, tierno por dentro. Perfecto para niños y adultos.", nutrients: [{n:"Prot",v:"70%"}, {n:"Sod",v:"15%"}, {n:"Gras",v:"18%"}, {n:"Cal",v:"25%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"20%"}] },
+    { id: 4, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo naturales", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/cubiltos-pollo-natural.webp", desc: "Cortes uniformes para ensaladas, pastas o guisos rápidos.", nutrients: [{n:"Prot",v:"90%"}, {n:"Sod",v:"3%"}, {n:"Gras",v:"4%"}, {n:"Cal",v:"8%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"35%"}] },
+    { id: 5, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo sazonados", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/cubiltos-pollo-sazonados.webp", desc: "Sazonado artesanal con hierbas finas. Ideal para brochetas.", nutrients: [{n:"Prot",v:"86%"}, {n:"Sod",v:"14%"}, {n:"Gras",v:"6%"}, {n:"Hier",v:"12%"}, {n:"Zinc",v:"18%"}, {n:"VitB",v:"28%"}] },
+    { id: 6, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo spicy", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/filete-pollo-spicy.webp", desc: "Un toque picante equilibrado para darle vida a tus comidas.", nutrients: [{n:"Prot",v:"85%"}, {n:"Sod",v:"18%"}, {n:"Gras",v:"5%"}, {n:"Caps",v:"50%"}, {n:"Cal",v:"10%"}, {n:"VitB",v:"25%"}] },
+    { id: 7, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo mostaza miel", spec: "500g", price: "$85.00", img: "assets/images/optimized/productos/cubiltos-pollo-mostazamiel.webp", desc: "Contraste dulce-salado irresistible. El favorito de las reuniones.", nutrients: [{n:"Prot",v:"80%"}, {n:"Sod",v:"10%"}, {n:"Gras",v:"8%"}, {n:"Hier",v:"8%"}, {n:"Zinc",v:"12%"}, {n:"VitB",v:"20%"}] },
+    { id: 8, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Cubitos de Pollo pimienta limón", spec: "500g", price: "$85.00", img: "assets/images/optimized/productos/cubiltos-pollo-pimientalimon.webp", desc: "Frescura cítrica con el toque justo de pimienta negra.", nutrients: [{n:"Prot",v:"85%"}, {n:"Sod",v:"12%"}, {n:"Gras",v:"5%"}, {n:"VitB",v:"30%"}, {n:"Zinc",v:"15%"}, {n:"Hier",v:"10%"}] },
+    { id: 9, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Fajitas naturales", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/fajitas-pollo-natural.webp", desc: "Tiras de pollo perfectas para tacos, wraps o salteados.", nutrients: [{n:"Prot",v:"90%"}, {n:"Sod",v:"3%"}, {n:"Hier",v:"10%"}, {n:"Gras",v:"4%"}, {n:"VitB",v:"35%"}, {n:"Zinc",v:"12%"}] },
+    { id: 10, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Fajitas sazonadas", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/fajitas-pollo-sazonadas.webp", desc: "Sazonado estilo fajita para un sabor auténtico y delicioso.", nutrients: [{n:"Prot",v:"86%"}, {n:"Sod",v:"15%"}, {n:"VitB",v:"30%"}, {n:"Gras",v:"6%"}, {n:"Zinc",v:"15%"}, {n:"Hier",v:"12%"}] },
+    { id: 11, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Fajitas spicy", spec: "500g", price: "$88.00", img: "assets/images/optimized/productos/fajitas-pollo-spicy.webp", desc: "El balance perfecto entre fuego y sabor natural.", nutrients: [{n:"Prot",v:"85%"}, {n:"Gras",v:"6%"}, {n:"Zinc",v:"15%"}, {n:"Sod",v:"18%"}, {n:"Hier",v:"12%"}, {n:"VitB",v:"25%"}] },
+    { id: 12, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Alitas naturales", spec: "500g", price: "$60.00", img: "assets/images/optimized/productos/alitas-naturales.webp", desc: "Alitas frescas, ideales para preparar con tu salsa favorita.", nutrients: [{n:"Prot",v:"75%"}, {n:"Gras",v:"20%"}, {n:"Zinc",v:"18%"}, {n:"Sod",v:"5%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"25%"}] },
+    { id: 13, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Alitas sazonadas", spec: "500g", price: "$75.00", img: "assets/images/optimized/productos/alitas-sazonadas.webp", desc: "Pre-marinadas para ahorrarte tiempo en la cocina.", nutrients: [{n:"Prot",v:"72%"}, {n:"Gras",v:"22%"}, {n:"Zinc",v:"18%"}, {n:"Sod",v:"15%"}, {n:"Hier",v:"10%"}, {n:"VitB",v:"25%"}] },
+    { id: 14, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Medallón de Pollo p/ hamburguesa", spec: "500g", price: "$85.00", img: "assets/images/optimized/productos/medallon-pollo-hamburguesa.webp", desc: "Carne de pollo molida y compactada, lista para la parrilla.", nutrients: [{n:"Prot",v:"80%"}, {n:"Gras",v:"12%"}, {n:"Zinc",v:"20%"}, {n:"Sod",v:"10%"}, {n:"Hier",v:"15%"}, {n:"VitB",v:"20%"}] },
+    { id: 15, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Molida de Pollo natural", spec: "500g", price: "$85.00", img: "assets/images/optimized/productos/molida-pollo-natural.webp", desc: "Versátil y saludable. Ideal para recetas fitness o dietas especiales.", nutrients: [{n:"Prot",v:"92%"}, {n:"Gras",v:"4%"}, {n:"Zinc",v:"15%"}, {n:"Sod",v:"3%"}, {n:"Hier",v:"12%"}, {n:"VitB",v:"30%"}] },
+    { id: 16, category: "chicken", icon: "fa-solid fa-drumstick-bite", name: "Molida de Pollo p/ albóndigas", spec: "500g", price: "$85.00", img: "assets/images/optimized/productos/molida-pollo-albondigas.webp", desc: "Con la textura ideal para que tus albóndigas no se desarmen.", nutrients: [{n:"Prot",v:"88%"}, {n:"Gras",v:"8%"}, {n:"Zinc",v:"15%"}, {n:"Sod",v:"8%"}, {n:"Hier",v:"12%"}, {n:"VitB",v:"25%"}] },
+    { id: 17, category: "fish", icon: "fa-solid fa-fish", name: "Tilapia Premium", spec: "500g", price: "$80.00", img: "assets/images/optimized/productos/tilapia-premium.webp", desc: "Pescado blanco de sabor suave y carne firme. Muy saludable.", nutrients: [{n:"Prot",v:"85%"}, {n:"Gras",v:"2%"}, {n:"Yodo",v:"40%"}, {n:"Sod",v:"5%"}, {n:"Fósf",v:"30%"}, {n:"VitB",v:"20%"}] },
     { id: 18, category: "fish", icon: "fa-solid fa-fish", name: "Salmón Premium", spec: "500g", price: "$230.00", img: "https://i.ibb.co/d071gm6D/19.png", desc: "Alto en Omega-3. El rey de los pescados por su sabor y textura.", nutrients: [{n:"Prot",v:"75%"}, {n:"Gras",v:"18%"}, {n:"Omega",v:"95%"}, {n:"Sod",v:"3%"}, {n:"VitD",v:"80%"}, {n:"Fósf",v:"45%"}] },
-    { id: 19, category: "fish", icon: "fa-solid fa-bottle-water", name: "Pulpa Jugo Verde", spec: "6 unidades", price: "$165.00", img: "https://i.ibb.co/1tFWqP21/perjil.png", desc: "Concentrado de espinaca, apio, piña y limón. Alto en clorofila y fibra, ideal para desintoxicar y mejorar la digestión.", nutrients: [{n:"VitC",v:"60%"}, {n:"Fibr",v:"55%"}, {n:"Clorof",v:"95%"}, {n:"Potas",v:"40%"}, {n:"Antio",v:"50%"}, {n:"Hierro",v:"35%"}] },
-    { id: 20, category: "fish", icon: "fa-solid fa-bottle-water", name: "Pulpa Jugo Cúrcuma", spec: "6 unidades", price: "$165.00", img: "https://i.ibb.co/dwgfvJmg/curucuma-splash.png", desc: "Concentrado de cúrcuma fresca con jengibre y naranja. Potente antiinflamatorio natural y reforzador del sistema inmune.", nutrients: [{n:"Curcu",v:"95%"}, {n:"Antiin",v:"90%"}, {n:"VitC",v:"70%"}, {n:"Antio",v:"80%"}, {n:"Magnes",v:"30%"}, {n:"Energ",v:"45%"}] },
-    { id: 21, category: "fish", icon: "fa-solid fa-bottle-water", name: "Pulpa Jugo Betabel", spec: "6 unidades", price: "$165.00", img: "https://i.ibb.co/kg2DcCg9/beta-splash-1.png", desc: "Concentrado de betabel puro con un toque de manzana. Ideal para mejorar la circulación y el rendimiento físico por sus nitratos naturales.", nutrients: [{n:"Nitra",v:"95%"}, {n:"Potas",v:"50%"}, {n:"Fibr",v:"45%"}, {n:"Antio",v:"75%"}, {n:"Hierro",v:"40%"}, {n:"VitC",v:"35%"}] },
-    { id: 22, category: "fish", icon: "fa-solid fa-bottle-water", name: "Kit Vitalidad", spec: "6 unidades", price: "$165.00", img: "https://i.ibb.co/twVMZpH6/jugos.png", desc: "Paquete completo con pulpas para jugos, betabel y cúrcuma, 6 piezas a elegir de 250ml de concentrado, rinden hasta 1 L, diluir en jugo o agua.", nutrients: [{n:"VitC",v:"85%"}, {n:"Nitra",v:"70%"}, {n:"Curcu",v:"90%"}, {n:"Potas",v:"30%"}, {n:"Antio",v:"95%"}, {n:"Fibr",v:"40%"}] } 
+    { id: 19, category: "fish", icon: "fa-solid fa-bottle-water", name: "Pulpa Jugo Verde", spec: "6 unidades", price: "$165.00", img: "assets/images/optimized/productos/pulpa-jugo-verde.webp", desc: "Concentrado de espinaca, apio, piña y limón. Alto en clorofila y fibra, ideal para desintoxicar y mejorar la digestión.", nutrients: [{n:"VitC",v:"60%"}, {n:"Fibr",v:"55%"}, {n:"Clorof",v:"95%"}, {n:"Potas",v:"40%"}, {n:"Antio",v:"50%"}, {n:"Hierro",v:"35%"}] },
+    { id: 20, category: "fish", icon: "fa-solid fa-bottle-water", name: "Pulpa Jugo Cúrcuma", spec: "6 unidades", price: "$165.00", img: "assets/images/optimized/productos/pulpa-jugo-curcuma.webp", desc: "Concentrado de cúrcuma fresca con jengibre y naranja. Potente antiinflamatorio natural y reforzador del sistema inmune.", nutrients: [{n:"Curcu",v:"95%"}, {n:"Antiin",v:"90%"}, {n:"VitC",v:"70%"}, {n:"Antio",v:"80%"}, {n:"Magnes",v:"30%"}, {n:"Energ",v:"45%"}] },
+    { id: 21, category: "fish", icon: "fa-solid fa-bottle-water", name: "Pulpa Jugo Betabel", spec: "6 unidades", price: "$165.00", img: "assets/images/optimized/productos/pulpa-jugo-betabel.webp", desc: "Concentrado de betabel puro con un toque de manzana. Ideal para mejorar la circulación y el rendimiento físico por sus nitratos naturales.", nutrients: [{n:"Nitra",v:"95%"}, {n:"Potas",v:"50%"}, {n:"Fibr",v:"45%"}, {n:"Antio",v:"75%"}, {n:"Hierro",v:"40%"}, {n:"VitC",v:"35%"}] },
+    { id: 22, category: "fish", icon: "fa-solid fa-bottle-water", name: "Kit Vitalidad", spec: "6 unidades", price: "$165.00", img: "assets/images/optimized/remote/twVMZpH6-jugos.webp", desc: "Paquete completo con pulpas para jugos, betabel y cúrcuma, 6 piezas a elegir de 250ml de concentrado, rinden hasta 1 L, diluir en jugo o agua.", nutrients: [{n:"VitC",v:"85%"}, {n:"Nitra",v:"70%"}, {n:"Curcu",v:"90%"}, {n:"Potas",v:"30%"}, {n:"Antio",v:"95%"}, {n:"Fibr",v:"40%"}] } 
 ];
 
         // URL fija de la tabla de picar de madera gourmet en PNG (Se usa de base para todo el catálogo)
-        const woodBoardSrc = "https://i.ibb.co/6cb8r22z/tabla.png";
+        const woodBoardSrc = "assets/images/optimized/remote/6cb8r22z-tabla.webp";
 
         let activeProductIndex = 0;
         let lenisEngine = null;
@@ -1288,8 +1291,8 @@ const productsData = [
                     wIdx = (wIdx + 1) % wordsList.length;
                     wordSpan.textContent = wordsList[wIdx];
                     wordSpan.classList.remove('fade-out');
-                }, 200);
-            }, 800);
+                }, 80); // debe coincidir con la transición de #changing-word (0.08s)
+            }, 250); // cambia cada 0.25s: alcanza a mostrar las 5 palabras en 1.3s
 
             setTimeout(() => {
                 clearInterval(introTimer);
@@ -1301,8 +1304,8 @@ const productsData = [
                     body.classList.remove('locked');
                     menuToggle.classList.add('show');
                     initScroll();
-                }, 1200);
-            }, 4000);
+                }, 1200); // debe coincidir con la transición de #splash-screen (1.2s)
+            }, 1300); // tiempo de la bienvenida en pantalla (total con salida: 2.5s)
 
             // AUTO INYECCIÓN DEL CATÁLOGO 3D GOURMET
             productsData.forEach(p => {
@@ -1313,8 +1316,8 @@ const productsData = [
                         <i class="${p.icon} category-background-icon"></i>
                         
                         <div class="wood-cutting-board-wrapper">
-                            <img src="${woodBoardSrc}" alt="Tabla de Madera" class="board-bg">
-                            <img src="${p.img}" alt="${p.name}" class="food-png">
+                            <img src="${woodBoardSrc}" alt="" class="board-bg" loading="lazy" decoding="async">
+                            <img src="${p.img}" alt="${p.name}" class="food-png" loading="lazy" decoding="async">
                         </div>
                     </div>
                     <div class="product-info">
@@ -1338,8 +1341,11 @@ const productsData = [
                 sidebar.classList.remove('open');
                 menuHomeBtn.classList.remove('active');
                 menuCatalogBtn.classList.add('active');
-                body.classList.add('catalog-active');
                 if(lenisEngine) { lenisEngine.destroy(); lenisEngine = null; }
+                // El catálogo vive en la parte superior de la página: regresamos arriba
+                // para que se vea aunque el usuario haya bajado (p. ej. hasta las FAQ)
+                window.scrollTo(0, 0);
+                body.classList.add('catalog-active');
                 document.getElementById('catalog-view').scrollTo(0,0);
             }
 
@@ -1459,7 +1465,29 @@ function renderNutritionCircles(nutrients) {
             document.getElementById('textCloseModal').addEventListener('click', closeModal);
 
             // MOTOR SMOOTH SCROLL & PARALLAX INTEGRADO
+            // El parallax y el ticker se configuran UNA sola vez; Lenis se recrea
+            // cada vez que se vuelve al inicio (se destruye al abrir el catálogo).
+            let scrollSetupDone = false;
+
             function initScroll() {
+                if (!scrollSetupDone) {
+                    setupParallaxOnce();
+                    scrollSetupDone = true;
+                }
+                if (lenisEngine) return;
+
+                lenisEngine = new Lenis();
+                lenisEngine.on('scroll', () => {
+                    ScrollTrigger.update();
+                    document.querySelectorAll('.content-card').forEach(c => {
+                        if (c.getBoundingClientRect().top < window.innerHeight * 0.88) c.classList.add('appear');
+                    });
+                });
+                // Recalcula posiciones del parallax tras volver del catálogo
+                ScrollTrigger.refresh();
+            }
+
+            function setupParallaxOnce() {
                 gsap.registerPlugin(ScrollTrigger);
 
                 document.querySelectorAll('[data-parallax-layers]').forEach((el) => {
@@ -1475,14 +1503,7 @@ function renderNutritionCircles(nutrients) {
                     });
                 });
 
-                lenisEngine = new Lenis();
-                lenisEngine.on('scroll', () => {
-                    ScrollTrigger.update();
-                    document.querySelectorAll('.content-card').forEach(c => {
-                        if (c.getBoundingClientRect().top < window.innerHeight * 0.88) c.classList.add('appear');
-                    });
-                });
-                
+                // Un solo callback en el ticker; usa el Lenis activo (si existe)
                 gsap.ticker.add((time) => { if(lenisEngine) lenisEngine.raf(time * 1000); });
                 gsap.ticker.lagSmoothing(0);
             }
@@ -1498,9 +1519,10 @@ function renderNutritionCircles(nutrients) {
         // Inicializar vacío
         renderCart();
 
-        // Botón flotante para abrir/cerrar
+        // Botón flotante para abrir el carrito
         document.getElementById('cartFloatBtn').addEventListener('click', () => {
-            document.getElementById('cart-sidebar').classList.toggle('open');
+            document.getElementById('cart-sidebar').classList.add('open');
+            syncCartBtn();
         });
 
         // Conectar el botón "Pedir" del Modal
@@ -1512,8 +1534,18 @@ function renderNutritionCircles(nutrients) {
         // Botón cerrar (X verde)
         document.getElementById('closeCartBtn').addEventListener('click', () => {
             document.getElementById('cart-sidebar').classList.remove('open');
+            syncCartBtn();
         });
     });
+
+    // Muestra el botón flotante solo si hay productos y el carrito está cerrado
+    function syncCartBtn() {
+        const btn = document.getElementById('cartFloatBtn');
+        const isOpen = document.getElementById('cart-sidebar').classList.contains('open');
+        const count = cart.reduce((acc, item) => acc + item.qty, 0);
+        btn.querySelector('.cart-count').textContent = count;
+        btn.classList.toggle('visible', count > 0 && !isOpen);
+    }
 
     function addToCart(product) {
         const existing = cart.find(item => item.id === product.id);
@@ -1522,8 +1554,8 @@ function renderNutritionCircles(nutrients) {
         } else {
             cart.push({...product, qty: 1});
         }
-        renderCart();
         document.getElementById('cart-sidebar').classList.add('open');
+        renderCart();
     }
 
     function updateQty(id, change) {
@@ -1552,21 +1584,24 @@ function renderNutritionCircles(nutrients) {
         
         const total = cart.reduce((acc, item) => acc + (parseFloat(item.price.replace('$','')) * item.qty), 0);
         document.getElementById('cartTotal').innerText = `$${total.toFixed(2)}`;
+        syncCartBtn();
     }
 
     // Botón de enviar WhatsApp
     document.getElementById('whatsappFinalBtn').onclick = () => {
         if (cart.length === 0) return alert("Tu carrito está vacío.");
-        let message = "Hola Potosano, quiero hacer este pedido:%0A%0A";
+        let message = "Hola Potosano, quiero hacer este pedido:\n\n";
         cart.forEach(item => {
-            message += `• *${item.name}* (${item.spec}) - ${item.qty}pz - ${item.price}%0A`;
+            message += `• *${item.name}* (${item.spec}) - ${item.qty}pz - ${item.price}\n`;
         });
-        message += `%0A*Total estimado:* ${document.getElementById('cartTotal').innerText}`;
-        window.open(`https://wa.me/${MI_NUMERO}?text=${message}`, '_blank');
+        message += `\n*Total estimado:* ${document.getElementById('cartTotal').innerText}`;
+        // encodeURIComponent evita que caracteres como & o # corten el mensaje
+        window.open(`https://wa.me/${MI_NUMERO}?text=${encodeURIComponent(message)}`, '_blank');
     };
 </script>
-<button id="cartFloatBtn">
+<button id="cartFloatBtn" aria-label="Ver carrito">
     <i class="fa-solid fa-cart-shopping"></i>
+    <span class="cart-count">0</span>
 </button>
 </body>
 </html>
