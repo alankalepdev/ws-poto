@@ -1338,7 +1338,7 @@ const productsData = [
 ];
 
         // URL fija de la tabla de picar de madera gourmet en PNG (Se usa de base para todo el catálogo)
-        const woodBoardSrc = "assets/images/optimized/remote/6cb8r22z-tabla.webp";
+        const woodBoardSrc = "assets/images/optimized/image-bg.webp"; // logo de fondo detrás de cada producto
 
         let activeProductIndex = 0;
         let lenisEngine = null;
