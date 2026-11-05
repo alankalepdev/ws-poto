@@ -1,16 +1,78 @@
 <?php
 // Sección Mayoristas: deshabilitada temporalmente. Cambiar a true para reactivarla.
 const MAYORISTAS_HABILITADO = false;
+
+// Dominio público del sitio, p. ej. 'https://potosano.com.mx' (sin "/" al final).
+// Si se deja vacío se detecta automáticamente a partir de la petición.
+const SITE_URL = 'https://potosano.com';
+
+function site_url(string $path = ''): string {
+    $base = SITE_URL;
+    if ($base === '') {
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+        $host = preg_replace('/[^A-Za-z0-9.\-:]/', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
+        $base = ($https ? 'https' : 'http') . '://' . $host;
+    }
+    return htmlspecialchars(rtrim($base, '/') . '/' . ltrim($path, '/'), ENT_QUOTES);
+}
+
+$seoTitle = 'Potosano | Pollo y pescado 100% natural en San Luis Potosí';
+$seoDesc  = 'Pollo, pescado y pulpas para jugo 100% naturales, sin conservadores y empacados al vacío. Entrega a domicilio en San Luis Potosí. Pide por WhatsApp.';
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Potosano</title>
-    
+    <title><?= $seoTitle ?></title>
+    <meta name="description" content="<?= $seoDesc ?>">
+    <link rel="canonical" href="<?= site_url('/') ?>">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Íconos -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/meta/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/images/meta/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/images/meta/apple-touch-icon.png">
+
+    <!-- Vista previa al compartir (WhatsApp, Facebook, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Potosano">
+    <meta property="og:title" content="<?= $seoTitle ?>">
+    <meta property="og:description" content="<?= $seoDesc ?>">
+    <meta property="og:url" content="<?= site_url('/') ?>">
+    <meta property="og:image" content="<?= site_url('assets/images/meta/og-image.jpg') ?>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Productos Potosano: pollo, pescado y más">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Datos estructurados de negocio local (Google) -->
+    <script type="application/ld+json">
+    <?= json_encode([
+        '@context'    => 'https://schema.org',
+        '@type'       => 'LocalBusiness',
+        'name'        => 'Potosano',
+        'description' => $seoDesc,
+        'url'         => html_entity_decode(site_url('/')),
+        'logo'        => html_entity_decode(site_url('assets/images/meta/icon-512.png')),
+        'image'       => html_entity_decode(site_url('assets/images/meta/og-image.jpg')),
+        'telephone'   => '+52 444 416 4749',
+        'foundingDate'=> '2023',
+        'address'     => [
+            '@type'           => 'PostalAddress',
+            'addressLocality' => 'San Luis Potosí',
+            'addressRegion'   => 'SLP',
+            'addressCountry'  => 'MX',
+        ],
+        'areaServed'  => 'San Luis Potosí',
+        'priceRange'  => '$$',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+    </script>
+
     <link rel="stylesheet" href="https://slater.app/10324/23333.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -146,6 +208,8 @@ const MAYORISTAS_HABILITADO = false;
     justify-content: center;
     gap: 10px;           /* Espacio pequeño entre palabras */
     font-size: 3rem;     /* Ajusta según tu diseño */
+    font-weight: 700;    /* mismo aspecto que tenía como h1 */
+    margin: 0.67em 0;
 }
 
 /* Estilos para Celulares (max-width: 768px) */
@@ -697,10 +761,10 @@ body.recipe-active {
 
     <div id="splash-screen">
         <div class="splash-content">
-<h1 class="splash-text">
+<p class="splash-text">
     <span>100%</span> 
     <span id="changing-word">Natural</span>
-</h1>
+</p>
             <div class="logo-wrapper">
                 <img class="splash-logo" src="assets/images/optimized/remote/jPSmDq7K-logo.webp" alt="Potosano Logo">
             </div>
@@ -730,12 +794,12 @@ body.recipe-active {
                     <div class="parallax__visuals">
                         <div class="parallax__black-line-overflow"></div>
                         <div data-parallax-layers class="parallax__layers">
-                            <img src="assets/images/optimized/remote/nMrxfBVG-img3c.webp" loading="eager" width="800" data-parallax-layer="1" class="parallax__layer-img">
-                            <img src="assets/images/optimized/remote/tpQ0XQkg-img2c.webp" loading="eager" width="800" data-parallax-layer="2" class="parallax__layer-img">
+                            <img src="assets/images/optimized/remote/nMrxfBVG-img3c.webp" loading="eager" width="800" data-parallax-layer="1" class="parallax__layer-img" alt="" aria-hidden="true">
+                            <img src="assets/images/optimized/remote/tpQ0XQkg-img2c.webp" loading="eager" width="800" data-parallax-layer="2" class="parallax__layer-img" alt="" aria-hidden="true">
                             <div data-parallax-layer="3" class="parallax__layer-title">
-                                <h2 class="parallax__title">Potosano</h2>
+                                <h1 class="parallax__title">Potosano</h1>
                             </div>
-                            <img src="assets/images/optimized/remote/WWSt29Gc-img0c.webp" loading="eager" width="800" data-parallax-layer="4" class="parallax__layer-img">
+                            <img src="assets/images/optimized/remote/WWSt29Gc-img0c.webp" loading="eager" width="800" data-parallax-layer="4" class="parallax__layer-img" alt="" aria-hidden="true">
                         </div>
                         <div class="parallax__fade"></div>
                     </div>
@@ -875,9 +939,9 @@ body.recipe-active {
 
 <div id="recipe-view">
     <div class="recipe-content" id="recipeBox">
-        <h1 id="recipeTitle">Toca el boton para generar una receta</h1>
+        <h1 id="recipeTitle"></h1>
         <div class="recipe-icons" id="recipeIcons"></div>
-        <img id="recipeImg" src="" alt="Platillo">
+        <img id="recipeImg" alt="" decoding="async">
         <div class="recipe-details">
             <h3>Ingredientes</h3>
             <p id="recipeIngredients"></p>
@@ -1186,40 +1250,44 @@ const recipes = [
     { title: "Salmón a la Mantequilla", attrs: [{icon: "fa-star", label: "Gourmet"}], img: "https://comedera.com/wp-content/uploads/sites/9/2023/10/shutterstock_590193029.jpg", ing: "Salmón, mantequilla, eneldo, ajo", prep: "Sellar el salmón por el lado de la piel y terminar con mantequilla al eneldo." }
 ];
 
-// Función para renderizar (asegúrate de que tu HTML tenga un <div id="recipes-container"></div>)
-function displayRecipes() {
-    const container = document.getElementById('recipes-container');
-    container.innerHTML = recipes.map(r => `
-        <div class="recipe-card">
-            <img src="${r.img}" alt="${r.title}">
-            <div class="recipe-info">
-                <h3>${r.title}</h3>
-                <div class="recipe-attrs">
-                    ${r.attrs.map(a => `<span><i class="fa-solid ${a.icon}"></i> ${a.label}</span>`).join('')}
-                </div>
-                <p><strong>Ingredientes:</strong> ${r.ing}</p>
-                <p><strong>Prep:</strong> ${r.prep}</p>
-            </div>
-        </div>
-    `).join('');
-}
-
 let rIdx = 0;
+let recipeShown = false;
+
+// Escribe la receta actual en la vista (título, íconos, imagen, ingredientes, pasos)
+function renderRecipe() {
+    const r = recipes[rIdx];
+    document.getElementById('recipeTitle').textContent = r.title;
+    document.getElementById('recipeIngredients').textContent = r.ing;
+    document.getElementById('recipeSteps').textContent = r.prep;
+
+    const icons = document.getElementById('recipeIcons');
+    icons.innerHTML = '';
+    r.attrs.forEach(a => {
+        const badge = document.createElement('span');
+        badge.className = 'recipe-icon-badge';
+        badge.innerHTML = `<i class="fa-solid ${a.icon}"></i>`;
+        badge.append(a.label);
+        icons.appendChild(badge);
+    });
+
+    // La imagen aparece solo cuando termina de cargar; si falla, se oculta
+    const img = document.getElementById('recipeImg');
+    img.style.display = '';
+    img.style.opacity = 0;
+    img.alt = r.title;
+    img.onload = () => gsap.to(img, { opacity: 1, duration: 1 });
+    img.onerror = () => { img.style.display = 'none'; };
+    img.src = r.img;
+}
 
 function updateRecipe() {
     const box = document.getElementById('recipeBox');
-    
+
     // Animación de caída de elementos
     gsap.to(box, { y: 100, opacity: 0, duration: 0.5, onComplete: () => {
-        // Actualizar contenido
-        document.getElementById('recipeTitle').innerText = recipes[rIdx].title;
-        document.getElementById('recipeIngredients').innerText = recipes[rIdx].ing;
-        document.getElementById('recipeSteps').innerText = recipes[rIdx].prep;
-        document.getElementById('recipeImg').src = recipes[rIdx].img;
-        
+        renderRecipe();
         // Regresar elementos a su lugar
         gsap.to(box, { y: 0, opacity: 1, duration: 0.5 });
-        gsap.to("#recipeImg", { opacity: 1, duration: 1 });
     }});
 }
 
@@ -1231,6 +1299,9 @@ document.getElementById('nextRecipeBtn').addEventListener('click', () => {
 
 document.getElementById('menu-recipe-btn').addEventListener('click', (e) => {
     e.preventDefault();
+    document.getElementById('sidebar').classList.remove('open');
+    // Al abrir por primera vez se muestra una receta directamente
+    if (!recipeShown) { renderRecipe(); recipeShown = true; }
     document.body.classList.add('recipe-active');
 });
 
