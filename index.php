@@ -128,12 +128,10 @@ $seoDesc  = 'Pollo, pescado y pulpas para jugo 100% naturales, sin conservadores
                     <div class="parallax__visuals">
                         <div class="parallax__black-line-overflow"></div>
                         <div data-parallax-layers class="parallax__layers">
-                            <img src="assets/images/optimized/remote/nMrxfBVG-img3c.webp" loading="eager" width="800" data-parallax-layer="1" class="parallax__layer-img" alt="" aria-hidden="true">
-                            <img src="assets/images/optimized/remote/tpQ0XQkg-img2c.webp" loading="eager" width="800" data-parallax-layer="2" class="parallax__layer-img" alt="" aria-hidden="true">
+                            <img src="<?= asset('assets/images/optimized/hero-fondo.webp') ?>" srcset="<?= asset('assets/images/optimized/hero-fondo-1000.webp') ?> 1000w, <?= asset('assets/images/optimized/hero-fondo.webp') ?> 1920w" sizes="(max-width: 768px) 200vw, 100vw" width="1920" height="1080" loading="eager" fetchpriority="high" data-parallax-layer="1" class="parallax__layer-img" alt="" aria-hidden="true">
                             <div data-parallax-layer="3" class="parallax__layer-title">
-                                <h1 class="parallax__title">Potosano</h1>
+                                <h1 class="parallax__title"><img class="parallax__logo" src="<?= asset('assets/images/optimized/logo-potosano.webp') ?>" width="900" height="390" alt="Potosano — Tu elección saludable" fetchpriority="high"></h1>
                             </div>
-                            <img src="assets/images/optimized/remote/WWSt29Gc-img0c.webp" loading="eager" width="800" data-parallax-layer="4" class="parallax__layer-img" alt="" aria-hidden="true">
                         </div>
                         <div class="parallax__fade"></div>
                     </div>
@@ -200,6 +198,8 @@ $seoDesc  = 'Pollo, pescado y pulpas para jugo 100% naturales, sin conservadores
         <cite>— Potosano</cite>
     </blockquote>
 </section>
+
+<?php $ubiId = 'ubicacionesTitle'; include __DIR__ . '/partials/ubicaciones.php'; ?>
                     <div class="content-card">
                         <h2>Misión</h2>
                         <p>Brindar a nuestros clientes una experiencia alimenticia de excelencia, ofreciendo proteínas de la más alta calidad y origen 100% mexicano. Nos comprometemos a nutrir a las familias con productos naturales, sin conservadores, que combinan el mejor sabor con un valor nutricional superior para impulsar un estilo de vida saludable y lleno de energía.</p>
@@ -221,6 +221,8 @@ $seoDesc  = 'Pollo, pescado y pulpas para jugo 100% naturales, sin conservadores
             
             <div class="products-grid" id="productsContainer">
                 </div>
+
+            <?php $ubiId = 'ubicacionesCatalogTitle'; include __DIR__ . '/partials/ubicaciones.php'; ?>
         </div>
 
     </div>

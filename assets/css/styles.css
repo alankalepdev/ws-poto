@@ -141,6 +141,18 @@ body.catalog-active #faq-section { display: none; }
     /* contorno negro */
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
+/* Logo original como título del inicio */
+.parallax__logo {
+    display: block; width: min(60vw, 820px); height: auto;
+    /* contorno oscuro + resplandor para que el verde se lea sobre cualquier fondo */
+    filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000) drop-shadow(0 6px 24px rgba(0,0,0,0.85));
+}
+.parallax__title { position: relative; }
+.parallax__title::before {
+    content: ""; position: absolute; inset: -25% -15%; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0) 70%);
+}
+@media (max-width: 768px) { .parallax__logo { width: 82vw; } }
 .parallax__fade {
     position: absolute; bottom: 0; left: 0; width: 100%; height: 35vh;
     background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0) 100%); z-index: 20; pointer-events: none;
@@ -215,6 +227,21 @@ body.catalog-active #faq-section { display: none; }
 .proceso-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; max-width: 900px; margin: 0 auto; }
 .proceso-item { text-align: center; width: 250px; }
 .numero { font-size: 3rem; font-weight: 800; color: #8BC34A; opacity: 0.5; }
+
+/* --- UBICACIONES / PUNTOS DE VENTA --- */
+.ubicaciones-section { padding: 60px 20px; text-align: center; width: 100%; max-width: 1000px; box-sizing: border-box; }
+.ubicaciones-intro { color: #ccc; margin: -10px auto 35px; max-width: 600px; line-height: 1.6; }
+.ubicaciones-grid { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.ubicacion-card { background: rgba(15, 15, 15, 0.65); border: 1px solid rgba(255, 255, 255, 0.06); border-top: 4px solid #8BC34A; border-radius: 8px; padding: 28px 20px; }
+.ubicacion-card i { font-size: 1.8rem; color: #8BC34A; margin-bottom: 12px; }
+.ubicacion-card h3 { color: #fff; font-size: 1.25rem; margin-bottom: 6px; }
+.ubicacion-card p { color: #bbb; margin-bottom: 16px; }
+.ubicacion-card a { color: #8BC34A; font-weight: 600; text-decoration: none; }
+.ubicacion-card a:hover { text-decoration: underline; }
+.ubicaciones-cta { margin: 40px auto 0; max-width: 600px; padding: 28px 20px; border: 1px dashed rgba(139, 195, 74, 0.5); border-radius: 10px; }
+.ubicaciones-cta p { color: #fff; font-size: 1.15rem; margin-bottom: 16px; }
+.ubicaciones-cta-btn { display: inline-block; background: #25D366; color: #fff; font-weight: 700; padding: 12px 26px; border-radius: 30px; text-decoration: none; }
+.ubicaciones-cta-btn:hover { filter: brightness(1.08); }
 
 .frase-section { padding: 80px 20px; text-align: center; }
 .frase-destacada {
@@ -583,3 +610,6 @@ button#nextRecipeBtn { background: #8BC34A; border: none; padding: 10px 25px; cu
 }
 /* Títulos que reciben el foco al abrir un panel: sin contorno */
 [tabindex="-1"]:focus { outline: none; }
+
+/* Puntos de venta debajo del catálogo */
+#catalog-view .ubicaciones-section { margin: 60px auto 0; border-top: 1px solid rgba(255,255,255,0.1); }
